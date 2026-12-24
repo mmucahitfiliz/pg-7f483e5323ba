@@ -474,13 +474,10 @@ for(let i=0;i<RUB.length;i++)setPt(i);
 const cls=[...document.querySelectorAll("#klasik details")];
 function filt(f,label){cls.forEach((d,i)=>{d.hidden=!f(d,i);d.open=false});document.getElementById("kinfo").textContent=label}
 document.getElementById("kCopy").onclick=()=>{const pts=store.get("pg-pt",{}),out=[];
-  cls.forEach((d,i)=>{const v=d.querySelector(".work textarea").value.trim();if(v)out.push("SORU "+(i+1)+(pts[i]!=null?" ("+pts[i]+" puan)":"")+": "+d.querySelector("summary").firstChild.textContent.trim()+"
-"+v)});
+  cls.forEach((d,i)=>{const v=d.querySelector(".work textarea").value.trim();if(v)out.push("SORU "+(i+1)+(pts[i]!=null?" ("+pts[i]+" puan)":"")+": "+d.querySelector("summary").firstChild.textContent.trim()+"\n"+v)});
   const box=document.getElementById("copyBox"),t=document.getElementById("copyTa"),m=document.getElementById("copyTxt");box.hidden=false;
   if(!out.length){t.hidden=true;m.textContent="Bu cihazda kayıtlı cevap yok. Cevapları yazdığın cihazda (telefon ya da bilgisayar) aç.";return}
-  t.hidden=false;t.value=out.join("
-
-");let ok=false;try{t.focus();t.setSelectionRange(0,t.value.length);ok=document.execCommand("copy")}catch(e){}
+  t.hidden=false;t.value=out.join("\n\n");let ok=false;try{t.focus();t.setSelectionRange(0,t.value.length);ok=document.execCommand("copy")}catch(e){}
   const done=()=>{m.textContent=out.length+" cevap kopyalandı. Claude sohbetine yapıştır."};
   if(ok)done();else m.textContent="Kutuya uzun bas, Tümünü Seç, Kopyala de. Sonra Claude sohbetine yapıştır.";
   try{navigator.clipboard.writeText(t.value).then(done,()=>{})}catch(e){}};
